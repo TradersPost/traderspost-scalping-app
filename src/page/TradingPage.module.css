@@ -1,0 +1,22 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+}
+.page > main {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) 380px;
+}
+@media (max-width: 800px) {
+    /* The buttons are under the chart, where the thumbs are, and the page scrolls when it is low. */
+    .page {
+        height: auto;
+        min-height: 100dvh;
+    }
+    .page > main {
+        grid-template: minmax(200px, 1fr) auto / minmax(0, 1fr);
+    }
+}

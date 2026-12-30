@@ -1,3 +1,131 @@
 # TradersPost scalping demo
 
-One-tap trading next to a live chart, built with the [TradersPost App Kit](https://github.com/TradersPost/traderspost-app-kit).
+**One-tap trading next to a live chart.** Big buttons that buy, sell, reverse and flatten, with no question before each order, at any broker
+[TradersPost](https://traderspost.io) supports. Built with React and the
+[TradersPost App Kit](https://github.com/TradersPost/traderspost-app-kit), and made to be forked: start your own app from it.
+
+[![CI](https://github.com/TradersPost/traderspost-scalping-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/TradersPost/traderspost-scalping-demo/actions/workflows/ci.yml)
+
+![A futures chart with a position on it, and beside it the profit, the quantities and the four buttons. All data is invented](docs/screenshot.png)
+
+> **A demo, not trading advice.** While one-tap trading is on, **each tap sends a market order at once**, with real money too if you allow that.
+> Try it with a paper account, read the code before you trust it with money, and use it at your own risk.
+
+## Try it in a minute
+
+You need [Node](https://nodejs.org) 24 or newer, and no account:
+
+```bash
+git clone https://github.com/TradersPost/traderspost-scalping-demo.git
+cd traderspost-scalping-demo
+npm ci
+npm run demo
+```
+
+Open http://127.0.0.1:8902 and choose "Sign in to TradersPost", then "Allow". The accounts and prices are invented and gone when you stop it.
+
+Then try this:
+
+1. Set the largest position and choose **Turn on one-tap trading**.
+2. Tap **Buy**, watch the profit move, and tap **Flatten**.
+3. Search for `MNQ`, turn it on again, and try **Reverse**: long becomes short with one order.
+4. Enter a stop loss and a take profit in ticks. They go with the next entry, and are lines on the chart.
+
+It works on a phone too:
+
+<img src="docs/phone.png" width="250" alt="The same page on a phone: the chart above, the four buttons below it">
+
+## What keeps it safe
+
+There is no confirmation, so these take its place. They are in `QuickTrader` of
+[`@traderspost/orders`](https://github.com/TradersPost/traderspost-app-kit/tree/main/packages/orders), where the tests of them are too:
+
+- **It is off until you turn it on,** for one symbol in one account. Another symbol, another account or a reload turns it off.
+- **It has a largest position.** A tap that would go over it does nothing.
+- **One entry at a time.** The next one waits until the position shows the last, so a double tap is one order.
+- **An order is never sent twice.** When no answer comes, nothing new is opened until you have looked and turned it on again.
+- **Flatten always works while it is on.** It does not wait for its turn: it cancels the orders in the symbol, then closes the position.
+- **No stop loss is left behind.** A tap that would leave one without its position is refused. Flatten and Reverse cancel them first.
+- **Real money is allowed apart,** with a box on the sign-in page, and marked in red.
+
+It does not know what you can afford to lose. Set limits at your broker too.
+
+## Use it with your TradersPost account
+
+```bash
+npm run dev
+```
+
+Open http://127.0.0.1:8902 and sign in on TradersPost. There is no key to create and nothing to configure: the app registers itself and never sees
+your password. It asks for these permissions:
+
+| Permission            | For                                               |
+| --------------------- | ------------------------------------------------- |
+| `read:account`        | Your broker accounts                              |
+| `read:trading`        | Positions, orders and balances                    |
+| `write:trading:paper` | Orders in paper accounts                          |
+| `stream:market`       | Live candles and quotes                           |
+| `stream:trading`      | Live changes of positions and orders              |
+| `write:trading:live`  | Orders with real money, **only when you tick it** |
+
+**The public API is not open to everyone yet.** Until it is, use `npm run demo`. The [documentation](https://docs.traderspost.io) has the news.
+
+## The heart of it
+
+```ts
+import { QuickTrader } from '@traderspost/orders'
+
+const quick = new QuickTrader({ client, book, capabilities, onEnd: say })
+
+// Once, after the person read what it means and said yes.
+quick.arm(instrument, largestPosition)
+
+buyButton.onclick = () => quick.enter('buy', '1')
+reverseButton.onclick = () => quick.reverse()
+flattenButton.onclick = () => quick.flatten()
+
+quick.whyNot('buy', '1') // Why the button does nothing now, or null.
+```
+
+## Good to know
+
+- **A tap is a market order.** It fills at the price of that moment, which can be another than the one you saw.
+- **Reverse needs a broker that turns a position around with one order,** as for futures at Tradovate. The app says so when yours does not.
+- **The stop loss and take profit count from the last price,** not from your fill, and only where the broker takes them with an order. Reverse sends
+  none.
+- **It is as fast as the way to your broker.** Each order goes from the page to TradersPost and from there to the broker. It is not for trading in
+  milliseconds.
+- **The quantities you enter are kept in this browser.** That one-tap trading was on is not.
+- **The App Kit is not on npm yet.** Its packages are installed from its GitHub release, which `.npmrc` allows.
+- **There is no server.** The tokens are in the `sessionStorage` of the open tab and gone when it closes. [SECURITY.md](SECURITY.md) has more.
+
+## Make it yours
+
+Fork it, run `npm run demo`, and change it. [AGENTS.md](AGENTS.md) tells AI coding tools how the app works and what must not break. Some ideas:
+
+- "Add a button that closes half."
+- "Turn one-tap trading off when I lost $200 today."
+- "Play a sound when an order is filled."
+- "Show two charts of the same symbol, one minute and five."
+
+To put it online, run `npm run build` and serve `dist/` over `https` at the root of a domain. Give it your own logo and name: the TradersPost logo
+and those of the brokers are trademarks of their owners, and only show what TradersPost connects to.
+
+| Command            | What it does                                                                       |
+| ------------------ | ---------------------------------------------------------------------------------- |
+| `npm run demo`     | Runs the app with invented accounts                                                |
+| `npm run dev`      | Runs it with your TradersPost account                                              |
+| `npm run check`    | Lint, types, unit tests and build                                                  |
+| `npm run test:e2e` | The browser tests. The first time, run `npx playwright install chromium` before it |
+
+For an order form that asks before each order, see the [chart demo](https://github.com/TradersPost/traderspost-chart-demo). For all accounts on one
+page, see the [portfolio demo](https://github.com/TradersPost/traderspost-portfolio-demo).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md) for security problems.
+
+## License
+
+[Apache 2.0](LICENSE). The charts are drawn by [Vela](https://velacharts.dev), and the font is [Inter](https://rsms.me/inter/): see
+[NOTICE](NOTICE).

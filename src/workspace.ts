@@ -1,0 +1,80 @@
+// Everything behind the page of a customer who is signed in: the live stream, the chart, the account and the buttons that trade in it.
+// It knows nothing of React. The page in `src/page` and `src/deck` draws what is in here and calls it.
+
+import {
+    type Account,
+    AccountBook,
+    Capabilities,
+    type LiveStream,
+    openAccounts,
+} from '@traderspost/accounts'
+import { type Chosen, TradingChart } from '@traderspost/chart'
+import { QuickTrader } from '@traderspost/orders'
+import { quickText } from '@traderspost/orders/text'
+import type { Scope } from '@traderspost/sdk'
+import { readLink, writeLink } from './chart/link.ts'
+import { Size } from './deck/size.ts'
+import { traderspost } from './traderspost/client.ts'
+import { Notice } from './ui/notice.ts'
+
+/** Opens the stream, and reads the accounts and what to chart. */
+export async function openWorkspace(scopes: Scope[]): Promise<Workspace> {
+    const { stream, accounts } = await openAccounts(traderspost, scopes)
+
+    return new Workspace(stream, accounts, await readLink(accounts))
+}
+
+export class Workspace {
+    readonly accounts: [Account, ...Account[]]
+    readonly book: AccountBook
+    readonly chart: TradingChart
+    readonly quick: QuickTrader
+    readonly size: Size
+    readonly notice = new Notice()
+    #capabilities: Capabilities
+
+    constructor(
+        stream: LiveStream,
+        accounts: [Account, ...Account[]],
+        chosen: Chosen,
+    ) {
+        this.accounts = accounts
+        this.book = new AccountBook(traderspost, stream)
+        this.#capabilities = new Capabilities(traderspost, () =>
+            this.book.changed(),
+        )
+        this.chart = new TradingChart({
+            client: traderspost,
+            stream,
+            book: this.book,
+            ...chosen,
+        })
+        this.quick = new QuickTrader({
+            client: traderspost,
+            book: this.book,
+            capabilities: this.#capabilities,
+            onEnd: end =>
+                this.notice.say(quickText(end), end.result !== 'done'),
+        })
+        this.size = new Size(this.chart, this.book, this.#capabilities)
+        this.#chosen()
+    }
+
+    /** The person chose something else to look at. One-tap trading is off then, as `quick` sees to. */
+    choose(change: Partial<Chosen>): void {
+        this.chart.choose(change)
+        this.#chosen()
+    }
+
+    #chosen(): void {
+        const { account, ticker } = this.chart.market
+        writeLink(this.chart.market)
+        this.size.follow()
+        this.notice.say('')
+        if (account.id !== undefined && ticker.assetClass !== 'index') {
+            this.#capabilities
+                .of(account, ticker.assetClass)
+                .catch(console.error)
+        }
+    }
+}

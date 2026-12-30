@@ -1,0 +1,26 @@
+.deck {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    overflow-y: auto;
+    border-left: 1px solid var(--line);
+}
+/* As high without a word as with a line of them. */
+.notice {
+    min-height: 20px;
+    margin: 0;
+    color: var(--muted);
+}
+.notice[data-bad] {
+    color: var(--wait);
+}
+@media (max-width: 800px) {
+    .deck {
+        gap: 10px;
+        padding: 12px;
+        overflow: visible;
+        border-top: 1px solid var(--line);
+        border-left: 0;
+    }
+}
