@@ -177,6 +177,10 @@ test('real money has to be allowed, and is marked', async ({ page }) => {
     await expect(page.getByRole('button', { name: 'Allow it' })).toBeVisible()
 
     await page.getByRole('button', { name: 'Sign out' }).click()
+    // Signing out loads the page again.
+    await expect(
+        page.getByRole('button', { name: 'Sign in to TradersPost' }),
+    ).toBeVisible()
     await signIn(page, { isLive: true })
     await choose(page, /Coinbase/)
     await expect(
