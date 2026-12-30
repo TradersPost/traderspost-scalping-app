@@ -80,13 +80,16 @@ export function Buttons({ workspace }: { workspace: Workspace }) {
 
     return (
         <div className={styles.buttons} data-off={!isOn || undefined}>
-            {button('buy', 'Buy', aboutOf('buy', `${quantity} at market`), () =>
-                enter('buy'),
+            {button(
+                'buy',
+                'Buy',
+                aboutOf('buy', `${quick.sizeOf('buy', quantity)} at market`),
+                () => enter('buy'),
             )}
             {button(
                 'sell',
                 'Sell',
-                aboutOf('sell', `${quantity} at market`),
+                aboutOf('sell', `${quick.sizeOf('sell', quantity)} at market`),
                 () => enter('sell'),
             )}
             {button(
