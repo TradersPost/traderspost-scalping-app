@@ -212,3 +212,20 @@ test('fits a phone, with the buttons in reach', async ({ page }) => {
         await expect(tap(page, name)).toBeInViewport({ ratio: 1 })
     }
 })
+
+// Without the check for errors in the page: the browser logs a request that failed.
+base(
+    'says so when the position is not known, and not that nothing is held',
+    async ({ page }) => {
+        await signIn(page)
+        await page.route(/\/positions\?/, route =>
+            route.fulfill({ status: 404 }),
+        )
+        await choose(page, /Alpaca Paper/)
+        await expect(held(page)).toHaveText('Not known')
+
+        await page.unroute(/\/positions\?/)
+        await page.getByRole('button', { name: 'Try again' }).click()
+        await expect(held(page)).toHaveText('Flat')
+    },
+)
