@@ -20,3 +20,6 @@
         grid-template: minmax(200px, 1fr) auto / minmax(0, 1fr);
     }
 }
+.tool {
+    padding: 4px 8px;
+}

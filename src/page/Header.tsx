@@ -4,11 +4,13 @@ import {
     CONNECT_PAGE,
     Pending,
     Segments,
+    SettingsButton,
     SymbolPicker,
     TopBar,
     useStore,
 } from '@traderspost/react'
 import { useChartStatus } from '@traderspost/react/chart'
+import { theme } from '../theme.ts'
 import { symbols } from '../traderspost/client.ts'
 import { signIn } from '../traderspost/sign-in.ts'
 import type { Workspace } from '../workspace.ts'
@@ -27,7 +29,12 @@ export function Header({ workspace }: { workspace: Workspace }) {
     const [text, kind] = useChartStatus(chart)
 
     return (
-        <TopBar status={text} kind={kind} onSignOut={() => signIn.end()}>
+        <TopBar
+            status={text}
+            kind={kind}
+            end={<SettingsButton theme={theme} signals={workspace.signals} />}
+            onSignOut={() => signIn.end()}
+        >
             <SymbolPicker
                 account={account}
                 symbol={ticker.symbol}

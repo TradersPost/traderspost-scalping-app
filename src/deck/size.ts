@@ -1,11 +1,14 @@
-// How much a tap trades, the largest position, and the exits that go with an entry. Kept in this browser for each account and kind of symbol.
+// How much a tap trades, the largest position, and the exits that go with an entry. Kept for each account and kind of symbol,
+// in this browser or where `setStorage` says.
 // Whether one-tap trading is on is never kept: the person turns it on each time.
 
 import {
     type AccountBook,
     type Capabilities,
     type HeldPosition,
+    readStored,
     Store,
+    writeStored,
 } from '@traderspost/accounts'
 import { minMoveOf, type TradingChart } from '@traderspost/chart'
 import { exitsAt, extrasOf } from '@traderspost/orders'
@@ -76,7 +79,7 @@ export class Size extends Store {
 
     set(change: Partial<Fields>): void {
         this.fields = { ...this.fields, ...change }
-        localStorage.setItem(this.#key, JSON.stringify(this.fields))
+        writeStored(this.#key, this.fields)
         this.changed()
     }
 
@@ -140,19 +143,16 @@ export class Size extends Store {
     }
 }
 
+/** What is kept can be of an older version, or changed by hand. */
 function readKept(key: string): Partial<Fields> {
-    try {
-        const kept = JSON.parse(localStorage.getItem(key) ?? '{}') as Record<
-            string,
-            unknown
-        >
-
-        return Object.fromEntries(
-            Object.keys(START)
-                .filter(name => typeof kept[name] === 'string')
-                .map(name => [name, kept[name] as string]),
-        )
-    } catch {
+    const kept = readStored(key)
+    if (typeof kept !== 'object' || kept === null) {
         return {}
     }
+
+    return Object.fromEntries(
+        Object.entries(kept).filter(
+            ([name, value]) => name in START && typeof value === 'string',
+        ),
+    )
 }

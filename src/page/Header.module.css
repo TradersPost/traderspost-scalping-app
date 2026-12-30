@@ -43,16 +43,15 @@
     }
     .whose {
         order: 2;
-        width: 100%;
+        flex: 1 0 200px;
         margin: 0;
     }
-    /* How it stands is beside the price, and the way out beside the timeframes. */
+    /* How it stands is beside the timeframes, and the way out beside the account. */
     .whose + :global(.tp-bar-end) {
         display: contents;
 
-        button {
-            order: 1;
-            margin-left: auto;
+        > button {
+            order: 3;
         }
     }
 }
