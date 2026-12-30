@@ -1,19 +1,3 @@
-.bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 16px;
-    align-items: center;
-    min-height: 59px;
-    padding: 10px 16px;
-    border-bottom: 1px solid var(--line);
-}
-.brand {
-    display: flex;
-    margin-right: 4px;
-}
-.brand img {
-    height: 16px;
-}
 .quote {
     display: flex;
     gap: 8px;
@@ -31,19 +15,19 @@
     position: relative;
     padding: 5px 9px;
     border-radius: 6px;
-    color: var(--muted);
+    color: var(--tp-muted);
     cursor: pointer;
 }
 .timeframes label:hover {
-    color: var(--text);
+    color: var(--tp-text);
 }
 .timeframes label:has(:checked) {
-    color: var(--text);
-    background: var(--line);
+    color: var(--tp-text);
+    background: var(--tp-line);
     font-weight: 700;
 }
 .timeframes label:has(:focus-visible) {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--tp-accent);
 }
 .timeframes input {
     position: absolute;
@@ -56,51 +40,23 @@
     min-width: 0;
     margin-left: auto;
 }
+/* Only the account has the room before it. */
+.whose + :global(.tp-bar-end) {
+    margin-left: 0;
+}
 .real {
     padding: 3px 8px;
     border-radius: 6px;
-    background: var(--sell);
+    background: var(--tp-sell);
     color: #fff;
     font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
 }
 .connect {
-    color: var(--accent);
-}
-.status {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    color: var(--muted);
-    font-size: 13px;
-}
-.brand:has(+ .status) + .status {
-    margin-left: auto;
-}
-.status::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--muted);
-}
-.status[data-kind="live"]::before {
-    background: var(--up);
-}
-.status[data-kind="wait"]::before {
-    background: var(--wait);
-}
-@media (max-width: 1100px) {
-    .brand img {
-        height: 22px;
-    }
+    color: var(--tp-accent);
 }
 @media (max-width: 800px) {
-    .bar {
-        gap: 8px 12px;
-        padding: 8px 12px;
-    }
     .quote {
         margin-left: auto;
     }
@@ -113,13 +69,18 @@
     .timeframes label {
         padding: 5px 7px;
     }
-    .bar > button {
-        order: 1;
-        margin-left: auto;
-    }
     .whose {
         order: 2;
         width: 100%;
         margin: 0;
+    }
+    /* How it stands is beside the price, and the way out beside the timeframes. */
+    .whose + :global(.tp-bar-end) {
+        display: contents;
+
+        button {
+            order: 1;
+            margin-left: auto;
+        }
     }
 }

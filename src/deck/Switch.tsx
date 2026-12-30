@@ -76,7 +76,7 @@ export function Switch({ workspace }: { workspace: Workspace }) {
                 {why === 'not-allowed' && (
                     <button
                         type="button"
-                        className="link"
+                        className="tp-link"
                         onClick={() =>
                             goToSignIn(isLive).catch((error: unknown) => {
                                 console.error(error)

@@ -29,7 +29,7 @@ export function SizeFields({ workspace }: { workspace: Workspace }) {
     return (
         <div className={styles.fields}>
             <fieldset className={styles.presets}>
-                <legend className="hint">Quantity of a tap</legend>
+                <legend className="tp-hint">Quantity of a tap</legend>
                 {presets.map(one => (
                     <button
                         key={one}
