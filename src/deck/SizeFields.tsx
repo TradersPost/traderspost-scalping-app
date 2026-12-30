@@ -1,4 +1,4 @@
-import { useStore } from '@traderspost/react'
+import { Button, NumberField, useStore } from '@traderspost/react'
 import type { Workspace } from '../workspace.ts'
 import styles from './SizeFields.module.css'
 import type { Fields } from './size.ts'
@@ -11,19 +11,12 @@ export function SizeFields({ workspace }: { workspace: Workspace }) {
     useStore(workspace.book, 250)
     const { fields, presets, hasExits, tick } = size
     const field = (name: keyof Fields, label: string) => (
-        <label className={styles.field}>
-            {label}
-            <input
-                type="text"
-                inputMode="decimal"
-                autoComplete="off"
-                placeholder={name === 'quantity' ? '' : 'None'}
-                value={fields[name]}
-                onChange={({ target }) =>
-                    size.set({ [name]: target.value.trim() })
-                }
-            />
-        </label>
+        <NumberField
+            label={label}
+            placeholder={name === 'quantity' ? '' : 'None'}
+            value={fields[name]}
+            onChange={({ target }) => size.set({ [name]: target.value.trim() })}
+        />
     )
 
     return (
@@ -31,14 +24,13 @@ export function SizeFields({ workspace }: { workspace: Workspace }) {
             <fieldset className={styles.presets}>
                 <legend className="tp-hint">Quantity of a tap</legend>
                 {presets.map(one => (
-                    <button
+                    <Button
                         key={one}
-                        type="button"
                         aria-pressed={one === fields.quantity}
                         onClick={() => size.set({ quantity: one })}
                     >
                         {Number(one).toLocaleString()}
-                    </button>
+                    </Button>
                 ))}
             </fieldset>
             <div className={styles.row}>

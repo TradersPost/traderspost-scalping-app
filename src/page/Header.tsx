@@ -3,6 +3,7 @@ import {
     AccountMenu,
     CONNECT_PAGE,
     Pending,
+    Segments,
     SymbolPicker,
     TopBar,
     useStore,
@@ -42,23 +43,14 @@ export function Header({ workspace }: { workspace: Workspace }) {
                     {quote.text?.change}
                 </span>
             </div>
-            <fieldset className={styles.timeframes}>
-                <legend className="tp-hint">Timeframe</legend>
-                {SHOWN.map(value => (
-                    <label key={value}>
-                        <input
-                            type="radio"
-                            name="timeframe"
-                            value={value}
-                            checked={value === timeframe}
-                            onChange={() =>
-                                workspace.choose({ timeframe: value })
-                            }
-                        />
-                        {TIMEFRAMES[value]}
-                    </label>
-                ))}
-            </fieldset>
+            <Segments
+                label="Timeframe"
+                name="timeframe"
+                className={styles.timeframes ?? ''}
+                value={timeframe}
+                options={SHOWN.map(value => [value, TIMEFRAMES[value]])}
+                onChoose={value => workspace.choose({ timeframe: value })}
+            />
             <div className={styles.whose}>
                 {account.id === undefined ? (
                     <a

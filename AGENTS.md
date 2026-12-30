@@ -7,15 +7,15 @@ For AI coding tools and for people. It sends real orders at a tap, so a mistake 
 A live chart, and beside it buttons that buy, sell, reverse and flatten without a question before each order. TypeScript, React and Vite, with no
 server of its own. It is made with the [TradersPost App Kit](https://github.com/TradersPost/traderspost-app-kit):
 
-| Package                 | What it does here                                                                                             |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `@traderspost/orders`   | `QuickTrader` sends every order, and decides when a button does nothing                                       |
-| `@traderspost/accounts` | Accounts, positions, orders, profit, the symbol search and wording                                            |
-| `@traderspost/chart`    | The chart, and the position and orders on it                                                                  |
-| `@traderspost/react`    | The sign-in page, the top bar, the place of the chart, the menu of accounts, the symbol search and `useStore` |
-| `@traderspost/sign-in`  | The sign-in to TradersPost, its tokens and their renewal                                                      |
-| `@traderspost/mock`     | The pretend API of `npm run demo` and the tests                                                               |
-| `@traderspost/vite`     | The security policy, the license texts and the port of the build                                              |
+| Package                 | What it does here                                                                                                   |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `@traderspost/orders`   | `QuickTrader` sends every order, and decides when a button does nothing                                             |
+| `@traderspost/accounts` | Accounts, positions, orders, profit, the symbol search and wording                                                  |
+| `@traderspost/chart`    | The chart, and the position and orders on it                                                                        |
+| `@traderspost/react`    | The components: sign-in page, top bar, chart, account menu, symbol search, position, one-tap buttons and `useStore` |
+| `@traderspost/sign-in`  | The sign-in to TradersPost, its tokens and their renewal                                                            |
+| `@traderspost/mock`     | The pretend API of `npm run demo` and the tests                                                                     |
+| `@traderspost/vite`     | The security policy, the license texts and the port of the build                                                    |
 
 A change of one of these is made in that repository, not in `node_modules`. How something looks is here.
 
