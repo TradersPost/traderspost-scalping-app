@@ -1,7 +1,7 @@
 .fills h2 {
     margin-bottom: 6px;
     font-size: 13px;
-    color: var(--muted);
+    color: var(--tp-muted);
 }
 .fills ol {
     display: grid;
@@ -17,5 +17,5 @@
     gap: 12px;
 }
 .fills time {
-    color: var(--muted);
+    color: var(--tp-muted);
 }

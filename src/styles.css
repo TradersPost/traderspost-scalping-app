@@ -1,117 +1,14 @@
-/* The colors, and how plain elements look everywhere. What belongs to one component is in the `.module.css` beside it. */
+/* The colors and plain elements are those of the App Kit: `--tp-accent` and the others can be set here. What belongs to one component is in the `.module.css` beside it. */
 @import "@fontsource-variable/inter";
+@import "@traderspost/react/theme.css";
 @import "@traderspost/react/styles.css";
 
-:root {
-    color-scheme: dark;
-    --page: #0e141a;
-    --raised: #151f27;
-    --line: #233644;
-    --text: #f3f6f8;
-    --muted: #8e9dac;
-    --accent: #33a5f2;
-    --up: #089981;
-    --down: #f23645;
-    --wait: #f0b429;
-    /* Behind white words, where the colors above are too light. */
-    --button: #0a74ca;
-    --buy: #067a67;
-    --sell: #c9283a;
-    font:
-        14px / 1.4 "Inter Variable",
-        ui-sans-serif,
-        system-ui,
-        sans-serif;
-}
-* {
-    box-sizing: border-box;
-}
-[hidden] {
-    display: none !important;
-}
-body {
-    margin: 0;
-    background: var(--page);
-    color: var(--text);
-}
-h2 {
-    margin: 0;
-    font-size: 18px;
-}
-fieldset {
-    margin: 0;
-    padding: 0;
-    border: 0;
-}
-select,
-input[type="text"],
-button {
-    font: inherit;
-    color: var(--text);
-    background: var(--raised);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 7px 10px;
-}
-select {
-    appearance: none;
-    padding-right: 30px;
-    text-overflow: ellipsis;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%238e9dac' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 10px center;
-}
-button {
-    cursor: pointer;
-}
-button:disabled {
-    opacity: 0.6;
-    cursor: default;
-}
-select:hover,
-input[type="text"]:hover,
-button:hover:enabled {
-    border-color: #3a5468;
-}
-:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
-}
-/* What goes up or makes money, and what goes down or loses it. */
-[data-way="up"] {
-    color: var(--up);
-}
-[data-way="down"] {
-    color: var(--down);
-}
-button.link {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--accent);
-}
-button.link:hover {
-    text-decoration: underline;
-}
-/* Only for a screen reader. */
-.hint {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-}
 .help {
     margin: 8px 0 12px;
-    color: var(--muted);
+    color: var(--tp-muted);
 }
+/* Words there is no room for. */
 @media (max-width: 640px) {
-    /* Safari zooms in on a field with smaller text. */
-    select,
-    input[type="text"] {
-        font-size: 16px;
-    }
-    /* Words there is no room for. */
     .wide {
         display: none;
     }

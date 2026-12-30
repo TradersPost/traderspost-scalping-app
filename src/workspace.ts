@@ -6,22 +6,30 @@ import {
     AccountBook,
     Capabilities,
     type LiveStream,
+    Notice,
     openAccounts,
 } from '@traderspost/accounts'
-import { type Chosen, TradingChart } from '@traderspost/chart'
+import {
+    type Chosen,
+    readLink,
+    TradingChart,
+    writeLink,
+} from '@traderspost/chart'
 import { QuickTrader } from '@traderspost/orders'
 import { quickText } from '@traderspost/orders/text'
 import type { Scope } from '@traderspost/sdk'
-import { readLink, writeLink } from './chart/link.ts'
 import { Size } from './deck/size.ts'
-import { traderspost } from './traderspost/client.ts'
-import { Notice } from './ui/notice.ts'
+import { symbols, traderspost } from './traderspost/client.ts'
 
 /** Opens the stream, and reads the accounts and what to chart. */
 export async function openWorkspace(scopes: Scope[]): Promise<Workspace> {
     const { stream, accounts } = await openAccounts(traderspost, scopes)
 
-    return new Workspace(stream, accounts, await readLink(accounts))
+    return new Workspace(
+        stream,
+        accounts,
+        await readLink({ accounts, symbols, timeframe: '1' }),
+    )
 }
 
 export class Workspace {

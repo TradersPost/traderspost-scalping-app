@@ -18,17 +18,17 @@
     white-space: nowrap;
 }
 .size[data-side="long"] {
-    color: var(--up);
+    color: var(--tp-up);
 }
 .size[data-side="short"] {
-    color: var(--down);
+    color: var(--tp-down);
 }
 .profit {
     text-align: right;
 }
 .about {
     grid-column: 1 / -1;
-    color: var(--muted);
+    color: var(--tp-muted);
 }
 .sums {
     grid-column: 1 / -1;
@@ -41,7 +41,7 @@
     gap: 8px;
 }
 .sums dt {
-    color: var(--muted);
+    color: var(--tp-muted);
 }
 .sums dd {
     margin: 0;

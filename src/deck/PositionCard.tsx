@@ -25,7 +25,7 @@ export function PositionCard({ workspace }: { workspace: Workspace }) {
 
     return (
         <div className={styles.card}>
-            <h2 className="hint">Position</h2>
+            <h2 className="tp-hint">Position</h2>
             <p className={styles.size} data-side={position?.side}>
                 {isLoading ? (
                     <Pending width="5ch" />
@@ -36,7 +36,7 @@ export function PositionCard({ workspace }: { workspace: Workspace }) {
                 )}
             </p>
             <p className={styles.profit} data-way={wayOf(profit)}>
-                <span className="hint">Open profit </span>
+                <span className="tp-hint">Open profit </span>
                 {position === undefined ? '' : profitText(profit)}
             </p>
             <p className={styles.about}>

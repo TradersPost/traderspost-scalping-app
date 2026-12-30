@@ -1,9 +1,9 @@
 .on,
 .off {
     padding: 12px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--tp-line);
     border-radius: 12px;
-    background: var(--raised);
+    background: var(--tp-raised);
 }
 .on p,
 .off p {
@@ -14,14 +14,14 @@
     gap: 12px;
     align-items: center;
     justify-content: space-between;
-    border-color: var(--accent);
+    border-color: var(--tp-accent);
 }
 .on[data-live] {
-    border-color: var(--down);
+    border-color: var(--tp-down);
 }
 .on button {
     flex: none;
-    background: var(--line);
+    background: var(--tp-line);
 }
 .off {
     display: grid;
@@ -35,7 +35,7 @@
 .off label {
     display: grid;
     gap: 4px;
-    color: var(--muted);
+    color: var(--tp-muted);
     font-size: 12px;
 }
 .off input {
@@ -48,13 +48,13 @@
     color: #fff;
     font-weight: 700;
     border: 0;
-    background: var(--button);
+    background: var(--tp-button);
 }
 .off button[data-live] {
-    background: var(--sell);
+    background: var(--tp-sell);
 }
 .off .why {
-    color: var(--muted);
+    color: var(--tp-muted);
     font-size: 13px;
 }
 .why:not(:has(button)):empty {

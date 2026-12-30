@@ -33,14 +33,14 @@
     letter-spacing: -0.02em;
 }
 .buttons .buy {
-    background: var(--buy);
+    background: var(--tp-buy);
 }
 .buttons .sell {
-    background: var(--sell);
+    background: var(--tp-sell);
 }
 .buttons .reverse {
     border: 1px solid #3a5468;
-    background: var(--line);
+    background: var(--tp-line);
 }
 .buttons .flatten {
     background: #f3f6f8;
@@ -61,7 +61,7 @@
 .why {
     grid-column: 1 / -1;
     margin: 0;
-    color: var(--muted);
+    color: var(--tp-muted);
     font-size: 13px;
 }
 .why:empty {
