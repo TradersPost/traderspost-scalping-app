@@ -19,6 +19,8 @@ export function PositionCard({ workspace }: { workspace: Workspace }) {
         one => one.symbol === symbol && one.assetClass === assetClass,
     )
     const isLoading = book.read === 'loading' && book.hasAccount
+    // Then nothing is known of the account: that is not the same as holding nothing.
+    const isUnknown = book.read === 'failed' && position === undefined
     const profit = position === undefined ? null : book.profitOf(position)
     const { balance } = book
     const worth = balance.now
@@ -29,6 +31,8 @@ export function PositionCard({ workspace }: { workspace: Workspace }) {
             <p className={styles.size} data-side={position?.side}>
                 {isLoading ? (
                     <Pending width="5ch" />
+                ) : isUnknown ? (
+                    'Not known'
                 ) : position === undefined ? (
                     'Flat'
                 ) : (
@@ -39,11 +43,24 @@ export function PositionCard({ workspace }: { workspace: Workspace }) {
                 <span className="tp-hint">Open profit </span>
                 {position === undefined ? '' : profitText(profit)}
             </p>
-            <p className={styles.about}>
-                {position === undefined
-                    ? `Nothing in ${symbol}`
-                    : `${symbol} at ${priceOrNone(position.averageEntryPrice)}`}
-            </p>
+            {isUnknown ? (
+                <p className={styles.about} role="alert">
+                    Your account could not be read.{' '}
+                    <button
+                        type="button"
+                        className="tp-link"
+                        onClick={() => book.load()}
+                    >
+                        Try again
+                    </button>
+                </p>
+            ) : (
+                <p className={styles.about}>
+                    {position === undefined
+                        ? `Nothing in ${symbol}`
+                        : `${symbol} at ${priceOrNone(position.averageEntryPrice)}`}
+                </p>
+            )}
             <dl className={styles.sums}>
                 <div>
                     <dt>Equity</dt>
