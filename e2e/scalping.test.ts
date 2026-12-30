@@ -80,24 +80,25 @@ test('nothing is sent before it is turned on, and then each tap is one order', a
     ).toBeVisible()
 })
 
-test('reverses with one order where the broker takes that, and says so where not', async ({
+test('reverses with one order where the broker takes that, and with two where not', async ({
     page,
 }) => {
+    const writes = writesOf(page)
     await signIn(page)
     await turnOn(page)
     await tap(page, 'Buy').click()
     await expect(held(page)).toHaveText('Long 0.01')
-    await expect(tap(page, 'Reverse')).toBeDisabled()
-    await expect(
-        page.getByText('does not reverse a position with one order'),
-    ).toBeVisible()
+    await tap(page, 'Reverse').click()
+    await expect(held(page)).toHaveText('Short 0.01')
+    await expect(page.getByText(/^Reversed 0.01 BTC-USD at/)).toBeVisible()
+    expect(writes).toEqual(['POST orders', 'DELETE positions', 'POST orders'])
     await tap(page, 'Flatten').click()
     await expect(held(page)).toHaveText('Flat')
 
     await page.getByRole('combobox', { name: 'Symbol' }).fill('MNQ')
     await page.getByRole('option', { name: /^MNQ/ }).first().click()
     await turnOn(page)
-    const writes = writesOf(page)
+    writes.length = 0
     await tap(page, 'Buy').click()
     await expect(held(page)).toHaveText('Long 1')
     await tap(page, 'Reverse').click()
@@ -105,6 +106,18 @@ test('reverses with one order where the broker takes that, and says so where not
     expect(writes).toEqual(['POST orders', 'POST orders'])
     await tap(page, 'Flatten').click()
     await expect(held(page)).toHaveText('Flat')
+})
+
+test('does not offer to reverse a long position where nothing is sold short', async ({
+    page,
+}) => {
+    await signIn(page, { isLive: true })
+    await choose(page, /Coinbase/)
+    await turnOn(page)
+    await tap(page, 'Buy').click()
+    await expect(held(page)).toHaveText(/^Long/)
+    await expect(tap(page, 'Reverse')).toBeDisabled()
+    await expect(page.getByText('does not sell BTC-USD short')).toBeVisible()
 })
 
 test('a double tap is one order', async ({ page }) => {

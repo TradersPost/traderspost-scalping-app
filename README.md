@@ -90,7 +90,9 @@ quick.whyNot('buy', '1') // Why the button does nothing now, or null.
 ## Good to know
 
 - **A tap is a market order.** It fills at the price of that moment, which can be another than the one you saw.
-- **Reverse needs a broker that turns a position around with one order,** as for futures at Tradovate. The app says so when yours does not.
+- **Reverse is one order where the broker takes that,** as for futures at Tradovate, and two elsewhere: it closes the position, then opens the
+  other side. If the second one is refused you hold nothing, and the app says so. Where the broker sells nothing short, as with most crypto, a
+  long position cannot be reversed.
 - **The stop loss and take profit count from the last price,** not from your fill, and only where the broker takes them with an order. Reverse sends
   none.
 - **It is as fast as the way to your broker.** Each order goes from the page to TradersPost and from there to the broker. It is not for trading in
