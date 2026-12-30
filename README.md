@@ -2,7 +2,9 @@
 
 **One-tap trading next to a live chart.** Big buttons that buy, sell, reverse and flatten, with no question before each order, at any broker
 [TradersPost](https://traderspost.io) supports. Built with React and the
-[TradersPost App Kit](https://github.com/TradersPost/traderspost-app-kit), and made to be forked: start your own app from it.
+[TradersPost App Kit](https://github.com/TradersPost/traderspost-app-kit).
+
+**Made to be changed by you and your AI coding agent:** take it as the start of [your own app](#build-your-own-app-from-it).
 
 [![CI](https://github.com/TradersPost/traderspost-scalping-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/TradersPost/traderspost-scalping-demo/actions/workflows/ci.yml)
 
@@ -10,6 +12,28 @@
 
 > **A demo, not trading advice.** While one-tap trading is on, **each tap sends a market order at once**, with real money too if you allow that.
 > Try it with a paper account, read the code before you trust it with money, and use it at your own risk.
+
+## Build your own app from it
+
+**This repository is a starting point for you and an AI coding agent,** such as [Claude Code](https://claude.com/claude-code), [Codex](https://openai.com/codex) or [Cursor](https://cursor.com). You say what
+your app should do, and the agent changes the code. The parts that are hard to get right are here already: the sign-in, live prices and positions, and one-tap orders with their safety checks.
+
+1. **Get the code** and run it with invented accounts, as [below](#try-it-in-a-minute).
+2. **Open the folder in your agent** and tell it what you want to make:
+
+    ```text
+    Read README.md and AGENTS.md first. I want to turn this demo into my own app:
+    a one-tap app for MNQ only, with a button that closes half and a daily loss after which it turns itself off.
+
+    Ask me what you need to know, and show me a short plan before you change anything.
+    Try it out with the invented accounts of `npm run demo`, never with a live account.
+    When it works, run `npm run check` and `npm run test:e2e`, and show me how it looks.
+    ```
+
+3. **Look at it, and ask for the next change.** There are more ideas under [Make it yours](#make-it-yours).
+
+[AGENTS.md](AGENTS.md) is written for the agent: where things are, how to test a change, and what must never break, such as sending an order twice.
+Most agents read it by themselves. Before you trade real money with what you made, have the code that sends orders reviewed, and try it with a paper account.
 
 ## Try it in a minute
 
@@ -103,7 +127,7 @@ quick.whyNot('buy', '1') // Why the button does nothing now, or null.
 
 ## Make it yours
 
-Fork it, run `npm run demo`, and change it. [AGENTS.md](AGENTS.md) tells AI coding tools how the app works and what must not break. Some ideas:
+Some ideas to ask your agent for:
 
 - "Add a button that closes half."
 - "Turn one-tap trading off when I lost $200 today."

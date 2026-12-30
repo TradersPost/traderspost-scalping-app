@@ -18,22 +18,10 @@
     background: var(--tp-line);
 }
 .row {
-    display: flex;
-    gap: 8px;
-}
-.field {
-    flex: 1;
     display: grid;
-    gap: 4px;
-    min-width: 0;
-    color: var(--tp-muted);
-    font-size: 12px;
-}
-.field input {
-    width: 100%;
-    min-width: 0;
-    font-size: 16px;
-    font-variant-numeric: tabular-nums;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 8px;
 }
 .help {
     margin: 0;
