@@ -69,7 +69,11 @@ test('nothing is sent before it is turned on, and then each tap is one order', a
     expect(writes).toEqual([])
     await tap(page, 'Buy').click()
     await expect(held(page)).toHaveText('Long 0.01')
-    await expect(page.getByText(/^Bought 0.01 BTC-USD at/)).toBeVisible()
+    await expect(
+        page
+            .getByRole('region', { name: 'Trading' })
+            .getByText(/^Bought 0.01 BTC-USD at/),
+    ).toBeVisible()
     expect(writes).toEqual(['POST orders'])
 
     await tap(page, 'Flatten').click()
@@ -199,6 +203,32 @@ test('real money has to be allowed, and is marked', async ({ page }) => {
     await expect(
         page.getByRole('button', { name: /^Turn on .* real money$/ }),
     ).toBeEnabled()
+})
+
+test('the light theme is there again after a reload', async ({ page }) => {
+    await signIn(page)
+    await page.getByRole('button', { name: 'Settings' }).click()
+    await page.getByRole('radio', { name: 'Light' }).check({ force: true })
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+    await page.reload()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+})
+
+test('an alert waits at its price, and is there again after a reload', async ({
+    page,
+}) => {
+    const writes = writesOf(page)
+    await signIn(page)
+    await expect(page.locator('#price')).toHaveText(/^[\d,.]+$/)
+    const alerts = page.getByRole('button', { name: 'Alerts', exact: true })
+    await alerts.click()
+    const dialog = page.getByRole('dialog')
+    await dialog.getByRole('textbox').fill('900000')
+    await dialog.getByRole('button', { name: 'Set alert' }).click()
+    await page.reload()
+    await alerts.click()
+    await expect(dialog).toContainText('900,000')
+    expect(writes).toEqual([])
 })
 
 test('fits a phone, with the buttons in reach', async ({ page }) => {

@@ -13,7 +13,7 @@
     color: var(--tp-muted);
 }
 .notice[data-bad] {
-    color: var(--tp-wait);
+    color: var(--tp-wait-text, var(--tp-wait));
 }
 @media (max-width: 800px) {
     .deck {

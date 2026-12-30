@@ -5,10 +5,14 @@ import {
     type Account,
     AccountBook,
     Capabilities,
+    FillWatch,
     type LiveStream,
     Notice,
     openAccounts,
+    PriceAlerts,
+    Signals,
 } from '@traderspost/accounts'
+import { alertSignal, fillSignal } from '@traderspost/accounts/text'
 import {
     type Chosen,
     readLink,
@@ -19,6 +23,7 @@ import { QuickTrader } from '@traderspost/orders'
 import { quickText } from '@traderspost/orders/text'
 import type { Scope } from '@traderspost/sdk'
 import { Size } from './deck/size.ts'
+import { theme } from './theme.ts'
 import { symbols, traderspost } from './traderspost/client.ts'
 
 /** Opens the stream, and reads the accounts and what to chart. */
@@ -39,6 +44,9 @@ export class Workspace {
     readonly quick: QuickTrader
     readonly size: Size
     readonly notice = new Notice()
+    readonly alerts: PriceAlerts
+    /** Tells what happened: an order that filled, or a price that was reached. */
+    readonly signals = new Signals()
     #capabilities: Capabilities
 
     constructor(
@@ -65,6 +73,22 @@ export class Workspace {
                 this.notice.say(quickText(end), end.result !== 'done'),
         })
         this.size = new Size(this.chart, this.book, this.#capabilities)
+        this.alerts = new PriceAlerts(stream, {
+            onReached: reached => this.signals.tell(alertSignal(reached)),
+        })
+        new FillWatch(this.book, (order, quantity, account) =>
+            this.signals.tell(fillSignal(order, quantity, account)),
+        )
+        const { overlay, market } = this.chart
+        // Orders are only sent with the buttons, so the chart just shows them. An alert is no order.
+        overlay.connect({
+            alerts: () => this.alerts.of(market.ticker),
+            onAlertExit: id => this.alerts.remove(id),
+        })
+        this.alerts.onChange(() => overlay.draw())
+        const paint = () => this.chart.setLight(theme.isLight)
+        theme.onChange(paint)
+        paint()
         this.#chosen()
     }
 
@@ -78,6 +102,7 @@ export class Workspace {
         const { account, ticker } = this.chart.market
         writeLink(this.chart.market)
         this.size.follow()
+        this.alerts.follow(account)
         this.notice.say('')
         if (account.id !== undefined && ticker.assetClass !== 'index') {
             this.#capabilities

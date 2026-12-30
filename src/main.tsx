@@ -1,6 +1,8 @@
 // Asks to sign in, or shows the chart and the buttons.
 
 import { startApp } from '@traderspost/react'
+// The theme is there before anything is drawn.
+import './theme.ts'
 import { signIn } from './traderspost/sign-in.ts'
 import { SignIn } from './welcome/SignIn.tsx'
 
