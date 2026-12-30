@@ -1,0 +1,60 @@
+.card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    align-items: start;
+    font-variant-numeric: tabular-nums;
+}
+.card p {
+    margin: 0;
+}
+.card .size,
+.card .profit {
+    height: 38px;
+    font-size: 28px;
+    line-height: 38px;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+}
+.size[data-side="long"] {
+    color: var(--up);
+}
+.size[data-side="short"] {
+    color: var(--down);
+}
+.profit {
+    text-align: right;
+}
+.about {
+    grid-column: 1 / -1;
+    color: var(--muted);
+}
+.sums {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 24px;
+    margin: 8px 0 0;
+}
+.sums div {
+    display: flex;
+    gap: 8px;
+}
+.sums dt {
+    color: var(--muted);
+}
+.sums dd {
+    margin: 0;
+    font-weight: 600;
+}
+@media (max-width: 800px) {
+    .card .size,
+    .card .profit {
+        height: 32px;
+        font-size: 24px;
+        line-height: 32px;
+    }
+    .sums {
+        margin-top: 2px;
+    }
+}

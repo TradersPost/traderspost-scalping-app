@@ -1,0 +1,125 @@
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    min-height: 59px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+}
+.brand {
+    display: flex;
+    margin-right: 4px;
+}
+.brand img {
+    height: 16px;
+}
+.quote {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    font-variant-numeric: tabular-nums;
+}
+.price {
+    font-size: 20px;
+    font-weight: 700;
+}
+.timeframes {
+    display: flex;
+}
+.timeframes label {
+    position: relative;
+    padding: 5px 9px;
+    border-radius: 6px;
+    color: var(--muted);
+    cursor: pointer;
+}
+.timeframes label:hover {
+    color: var(--text);
+}
+.timeframes label:has(:checked) {
+    color: var(--text);
+    background: var(--line);
+    font-weight: 700;
+}
+.timeframes label:has(:focus-visible) {
+    outline: 2px solid var(--accent);
+}
+.timeframes input {
+    position: absolute;
+    opacity: 0;
+}
+.whose {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-width: 0;
+    margin-left: auto;
+}
+.real {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--sell);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.connect {
+    color: var(--accent);
+}
+.status {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+.brand:has(+ .status) + .status {
+    margin-left: auto;
+}
+.status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+}
+.status[data-kind="live"]::before {
+    background: var(--up);
+}
+.status[data-kind="wait"]::before {
+    background: var(--wait);
+}
+@media (max-width: 1100px) {
+    .brand img {
+        height: 22px;
+    }
+}
+@media (max-width: 800px) {
+    .bar {
+        gap: 8px 12px;
+        padding: 8px 12px;
+    }
+    .quote {
+        margin-left: auto;
+    }
+    .change {
+        display: none;
+    }
+    .timeframes {
+        order: 1;
+    }
+    .timeframes label {
+        padding: 5px 7px;
+    }
+    .bar > button {
+        order: 1;
+        margin-left: auto;
+    }
+    .whose {
+        order: 2;
+        width: 100%;
+        margin: 0;
+    }
+}

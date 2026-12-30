@@ -1,0 +1,47 @@
+.fields {
+    display: grid;
+    gap: 10px;
+}
+.presets {
+    display: flex;
+    gap: 6px;
+}
+.presets button {
+    flex: 1;
+    min-height: 40px;
+    padding: 6px 4px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.presets button[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--line);
+}
+.row {
+    display: flex;
+    gap: 8px;
+}
+.field {
+    flex: 1;
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+.field input {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+}
+.help {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+@media (max-width: 800px) {
+    .help {
+        display: none;
+    }
+}

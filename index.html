@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <!-- The tokens are in this page: it runs no script of others, and talks to TradersPost only. -->
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self' %DEV_SCRIPTS%; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://djvmrazth1gp2.cloudfront.net; connect-src 'self' %API_SOURCES%; object-src 'none'; base-uri 'none'; form-action 'self'"
+        />
+        <meta name="referrer" content="no-referrer" />
+        <meta name="description" content="One-tap trading next to a live chart, for every broker TradersPost supports. A demo built with the TradersPost App Kit." />
+        <title>Scalping | TradersPost</title>
+        <link rel="icon" href="/src/assets/traderspost-icon.svg" />
+        <link rel="stylesheet" href="/src/styles.css" />
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
+</html>

@@ -1,0 +1,75 @@
+.buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.buttons button {
+    display: grid;
+    gap: 2px;
+    align-content: center;
+    justify-items: center;
+    min-height: 64px;
+    border: 0;
+    border-radius: 12px;
+    color: #fff;
+    /* A fast second tap is a tap, not a zoom. */
+    touch-action: manipulation;
+    user-select: none;
+}
+.buttons strong {
+    font-size: 18px;
+}
+.buttons span {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+.buttons .buy,
+.buttons .sell {
+    min-height: 104px;
+}
+.buttons .buy strong,
+.buttons .sell strong {
+    font-size: 28px;
+    letter-spacing: -0.02em;
+}
+.buttons .buy {
+    background: var(--buy);
+}
+.buttons .sell {
+    background: var(--sell);
+}
+.buttons .reverse {
+    border: 1px solid #3a5468;
+    background: var(--line);
+}
+.buttons .flatten {
+    background: #f3f6f8;
+    color: #0e141a;
+}
+.buttons button:hover:enabled {
+    filter: brightness(1.12);
+}
+.buttons button:active:enabled {
+    scale: 0.98;
+}
+.buttons button:disabled {
+    opacity: 0.35;
+}
+.buttons button[data-busy] {
+    opacity: 0.8;
+}
+.why {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+.why:empty {
+    display: none;
+}
+@media (max-width: 800px) {
+    .buttons .buy,
+    .buttons .sell {
+        min-height: 88px;
+    }
+}

@@ -1,0 +1,21 @@
+.fills h2 {
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--muted);
+}
+.fills ol {
+    display: grid;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-variant-numeric: tabular-nums;
+}
+.fills li {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px;
+}
+.fills time {
+    color: var(--muted);
+}
