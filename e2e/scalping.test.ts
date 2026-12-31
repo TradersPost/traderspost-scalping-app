@@ -231,6 +231,28 @@ test('an alert waits at its price, and is there again after a reload', async ({
     expect(writes).toEqual([])
 })
 
+test('In Play, of @traderspost/indicators, is in the list and is there again after a reload', async ({
+    page,
+}) => {
+    await signIn(page)
+    await page.getByRole('button', { name: /^Indicators/ }).click()
+    const dialog = page.getByRole('dialog')
+    await dialog.getByRole('searchbox').fill('In Play')
+    await dialog
+        .getByRole('button', { name: /In Play/ })
+        .first()
+        .click()
+    await page.keyboard.press('Escape')
+    await page.reload()
+    await expect(page.locator('#status')).toHaveText('Live')
+    await page.getByRole('button', { name: /^Indicators/ }).click()
+    await expect(
+        page
+            .getByRole('dialog')
+            .getByRole('button', { name: /^Remove In Play/ }),
+    ).toHaveCount(1)
+})
+
 test('fits a phone, with the buttons in reach', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await signIn(page)

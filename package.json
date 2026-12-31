@@ -25,6 +25,7 @@
         "@luxalgo/vela": "0.11.7",
         "@traderspost/accounts": "https://github.com/TradersPost/traderspost-app-kit/releases/download/v0.15.0/traderspost-accounts-0.10.0.tgz",
         "@traderspost/chart": "https://github.com/TradersPost/traderspost-app-kit/releases/download/v0.15.0/traderspost-chart-0.8.0.tgz",
+        "@traderspost/indicators": "https://github.com/TradersPost/traderspost-indicators/releases/download/v0.1.0/traderspost-indicators-0.1.0.tgz",
         "@traderspost/orders": "https://github.com/TradersPost/traderspost-app-kit/releases/download/v0.15.0/traderspost-orders-0.6.3.tgz",
         "@traderspost/react": "https://github.com/TradersPost/traderspost-app-kit/releases/download/v0.15.0/traderspost-react-0.7.0.tgz",
         "@traderspost/sdk": "0.6.0",
