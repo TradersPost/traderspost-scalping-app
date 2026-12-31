@@ -1,0 +1,15 @@
+{
+    "name": "traderspost-scalping-demo",
+    "description": "Large buttons that trade at one tap, in the browser",
+    "client": {
+        "language": "typescript",
+        "platform": "react",
+        "folder": ".",
+        "install": ["npm", "ci"],
+        "start": ["npm", "run", "dev"],
+        "demo": ["npm", "run", "demo"],
+        "test": ["npm", "test"],
+        "apiVariable": "VITE_TRADERSPOST_API",
+        "nameIn": ["package.json", "package-lock.json"]
+    }
+}
