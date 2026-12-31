@@ -23,6 +23,8 @@ import { QuickTrader } from '@traderspost/orders'
 import { quickText } from '@traderspost/orders/text'
 import type { Scope } from '@traderspost/sdk'
 import { Size } from './deck/size.ts'
+// The chart gets more indicators before it is built.
+import './indicators.ts'
 import { theme } from './theme.ts'
 import { symbols, traderspost } from './traderspost/client.ts'
 

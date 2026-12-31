@@ -54,7 +54,8 @@ Then try this:
 2. Tap **Buy**, watch the profit move, and tap **Flatten**.
 3. Search for `MNQ`, turn it on again, and try **Reverse**: long becomes short with one order.
 4. Enter a stop loss and a take profit in ticks. They go with the next entry, and are lines on the chart.
-5. Add indicators above the chart, or an **Alert** at a price. In the settings, a voice can say "Order filled".
+5. Add indicators above the chart, or an **Alert** at a price. In the settings, a voice can say "Order filled". Three of the indicators are
+   from [`@traderspost/indicators`](https://github.com/TradersPost/traderspost-indicators): the expected move of the day, the VIX term structure and In Play.
 
 It works on a phone too:
 
@@ -124,6 +125,10 @@ quick.whyNot('buy', '1') // Why the button does nothing now, or null.
   milliseconds.
 - **The quantities you enter are kept in this browser.** That one-tap trading was on is not.
 - **The App Kit is not on npm yet.** Its packages are installed from its GitHub release, which `.npmrc` allows.
+- **Two indicators need the daily closes of Cboe:** the expected move and the VIX term structure, of [`@traderspost/indicators`](https://github.com/TradersPost/traderspost-indicators). A page
+  can not get those by itself, so `closesPlugin` in [`vite.config.ts`](vite.config.ts) answers for them from `npm run demo`, `npm run dev` and
+  `vite preview`, and only when the chart shows one of the two. On a server without Vite, mount `historyHandler` of the package: without it
+  these two draw nothing.
 - **There is no server.** The tokens are in the `sessionStorage` of the open tab and gone when it closes. [SECURITY.md](SECURITY.md) has more.
 
 ## Keep it on your server
