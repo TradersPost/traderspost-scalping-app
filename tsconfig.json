@@ -3,7 +3,7 @@
         "target": "es2024",
         "module": "nodenext",
         "lib": ["es2026", "dom", "dom.iterable"],
-        "types": ["node", "vite/client"],
+        "types": ["node", "vite/client", "@traderspost/vite/library"],
         "jsx": "react-jsx",
         "strict": true,
         "noUncheckedIndexedAccess": true,
@@ -18,5 +18,5 @@
         "skipLibCheck": true,
         "noEmit": true
     },
-    "include": ["src", "mock", "test", "e2e", "*.ts"]
+    "include": ["src", "library", "mock", "test", "e2e", "*.ts"]
 }

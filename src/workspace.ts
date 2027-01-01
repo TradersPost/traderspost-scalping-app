@@ -1,6 +1,7 @@
 // Everything behind the page of a customer who is signed in: the live stream, the chart, the account and the buttons that trade in it.
 // It knows nothing of React. The page in `src/page` and `src/deck` draws what is in here and calls it.
 
+import { indicators } from 'virtual:traderspost-library'
 import {
     type Account,
     AccountBook,
@@ -14,7 +15,9 @@ import {
 } from '@traderspost/accounts'
 import { alertSignal, fillSignal } from '@traderspost/accounts/text'
 import {
+    addIndicators,
     type Chosen,
+    followLink,
     readLink,
     TradingChart,
     writeLink,
@@ -26,15 +29,19 @@ import { Size } from './deck/size.ts'
 import { theme } from './theme.ts'
 import { symbols, traderspost } from './traderspost/client.ts'
 
+// Before the chart is made, so that one that was on it comes back with it.
+addIndicators(indicators)
+
 /** Opens the stream, and reads the accounts and what to chart. */
 export async function openWorkspace(scopes: Scope[]): Promise<Workspace> {
     const { stream, accounts } = await openAccounts(traderspost, scopes)
 
-    return new Workspace(
-        stream,
-        accounts,
-        await readLink({ accounts, symbols, timeframe: '1' }),
-    )
+    const asked = { accounts, symbols, timeframe: '1' }
+    const workspace = new Workspace(stream, accounts, await readLink(asked))
+    // One-tap trading goes off with that, as with any other choice.
+    followLink(asked, chosen => workspace.choose(chosen))
+
+    return workspace
 }
 
 export class Workspace {
