@@ -1,6 +1,6 @@
 # Contributing
 
-This is a demo, so it stays small: it shows how to use the TradersPost API and its TypeScript SDK in a real app. Fixes and clearer code are
+This is an official TradersPost app. It stays small, because it also shows how to use the TradersPost API and its TypeScript SDK in a real app. Fixes and clearer code are
 welcome. For a bigger feature, open an issue first, or fork it and make it yours: that is what it is for.
 
 ```bash
