@@ -5,6 +5,8 @@ import { API } from '../config.ts'
 export const signIn = new SignIn({
     appName: 'TradersPost Scalping',
     api: API,
+    // When it is opened to sign in at once. Real money is only asked for when the person chooses it.
+    scopes: tradeScopes(false),
 })
 
 /** Goes to TradersPost, and asks for trading with real money only when the person chose it. */
