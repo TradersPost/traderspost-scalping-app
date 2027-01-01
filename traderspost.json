@@ -1,5 +1,5 @@
 {
-    "name": "traderspost-scalping-demo",
+    "name": "traderspost-scalping-app",
     "description": "Large buttons that trade at one tap, in the browser",
     "client": {
         "language": "typescript",

@@ -1,16 +1,16 @@
-# TradersPost scalping demo
+# TradersPost Scalping
 
 **One-tap trading next to a live chart.** Big buttons that buy, sell, reverse and flatten, with no question before each order, at any broker
 [TradersPost](https://traderspost.io) supports. Built with React and the
 [TradersPost App Kit](https://github.com/TradersPost/traderspost-app-kit).
 
-**Made to be changed by you and your AI coding agent:** take it as the start of [your own app](#build-your-own-app-from-it).
+**An official TradersPost app, made to be changed by you and your AI coding agent:** take it as the start of [your own app](#build-your-own-app-from-it).
 
-[![CI](https://github.com/TradersPost/traderspost-scalping-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/TradersPost/traderspost-scalping-demo/actions/workflows/ci.yml)
+[![CI](https://github.com/TradersPost/traderspost-scalping-app/actions/workflows/ci.yml/badge.svg)](https://github.com/TradersPost/traderspost-scalping-app/actions/workflows/ci.yml)
 
 ![A futures chart with a position on it, and beside it the profit, the quantities and the four buttons. All data is invented](docs/screenshot.png)
 
-> **A demo, not trading advice.** While one-tap trading is on, **each tap sends a market order at once**, with real money too if you allow that.
+> **Not trading advice.** While one-tap trading is on, **each tap sends a market order at once**, with real money too if you allow that.
 > Try it with a paper account, read the code before you trust it with money, and use it at your own risk.
 
 ## Build your own app from it
@@ -22,7 +22,7 @@ your app should do, and the agent changes the code. The parts that are hard to g
 2. **Open the folder in your agent** and tell it what you want to make:
 
     ```text
-    Read README.md and AGENTS.md first. I want to turn this demo into my own app:
+    Read README.md and AGENTS.md first. I want to turn this app into my own:
     a one-tap app for MNQ only, with a button that closes half and a daily loss after which it turns itself off.
 
     Ask me what you need to know, and show me a short plan before you change anything.
@@ -40,8 +40,8 @@ Most agents read it by themselves. Before you trade real money with what you mad
 You need [Node](https://nodejs.org) 24 or newer, and no account:
 
 ```bash
-git clone https://github.com/TradersPost/traderspost-scalping-demo.git
-cd traderspost-scalping-demo
+git clone https://github.com/TradersPost/traderspost-scalping-app.git
+cd traderspost-scalping-app
 npm ci
 npm run demo
 ```
@@ -177,8 +177,8 @@ and those of the brokers are trademarks of their owners, and only show what Trad
 | `npm run check`    | Lint, types, unit tests and build                                                  |
 | `npm run test:e2e` | The browser tests. The first time, run `npx playwright install chromium` before it |
 
-For an order form that asks before each order, see the [chart demo](https://github.com/TradersPost/traderspost-chart-demo). For all accounts on one
-page, see the [portfolio demo](https://github.com/TradersPost/traderspost-portfolio-demo).
+For an order form that asks before each order, see the [Chart app](https://github.com/TradersPost/traderspost-chart-app). For all accounts on one
+page, see the [Portfolio app](https://github.com/TradersPost/traderspost-portfolio-app).
 
 ## Contributing
 
