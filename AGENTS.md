@@ -29,6 +29,14 @@ A change of one of these is made in that repository, not in `node_modules`. How 
 | `npm run test:e2e` | The built app in a browser, against the mock                                          |
 | `npm run format`   | Formats the code                                                                      |
 
+The demo has a scenario for what can go wrong, such as `broker-down`, `market-closed` and `new-person`. Start in one with
+`MOCK_SCENARIO=crash npm run demo`, or go to another while it runs:
+
+```bash
+curl http://127.0.0.1:8903/mock/scenarios
+curl -X PUT http://127.0.0.1:8903/mock/scenario -d '{"name":"crash"}'
+```
+
 ## Never break these
 
 1. **Only `QuickTrader` sends an order.** Do not call `client.orders` or `client.positions` to change something.
