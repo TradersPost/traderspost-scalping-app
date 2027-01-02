@@ -1,4 +1,5 @@
-import { Button, NumberField, useStore } from '@traderspost/react'
+import { NumberField, useStore } from '@traderspost/react'
+import { ToggleGroup, ToggleGroupItem } from '@traderspost/ui/toggle-group'
 import type { Workspace } from '../workspace.ts'
 import styles from './SizeFields.module.css'
 import type { Fields } from './size.ts'
@@ -21,18 +22,25 @@ export function SizeFields({ workspace }: { workspace: Workspace }) {
 
     return (
         <div className={styles.fields}>
-            <fieldset className={styles.presets}>
-                <legend className="tp-hint">Quantity of a tap</legend>
+            <ToggleGroup
+                aria-label="Quantity of a tap"
+                variant="outline"
+                spacing={1.5}
+                className={styles.presets}
+                value={[fields.quantity]}
+                onValueChange={([one]) => {
+                    // Empty at a tap on the one that is chosen, which stays.
+                    if (one !== undefined) {
+                        size.set({ quantity: one })
+                    }
+                }}
+            >
                 {presets.map(one => (
-                    <Button
-                        key={one}
-                        aria-pressed={one === fields.quantity}
-                        onClick={() => size.set({ quantity: one })}
-                    >
+                    <ToggleGroupItem key={one} value={one}>
                         {Number(one).toLocaleString()}
-                    </Button>
+                    </ToggleGroupItem>
                 ))}
-            </fieldset>
+            </ToggleGroup>
             <div className={styles.row}>
                 {field('quantity', 'Quantity')}
                 {hasExits && field('loss', 'Stop loss, ticks')}

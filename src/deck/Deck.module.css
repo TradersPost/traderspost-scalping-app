@@ -4,23 +4,23 @@
     gap: 14px;
     padding: 16px;
     overflow-y: auto;
-    border-left: 1px solid var(--tp-line);
+    border-left: 1px solid var(--border);
 }
 /* As high without a word as with a line of them. */
 .notice {
     min-height: 20px;
     margin: 0;
-    color: var(--tp-muted);
+    color: var(--muted-foreground);
 }
 .notice[data-bad] {
-    color: var(--tp-wait-text, var(--tp-wait));
+    color: var(--wait-text);
 }
 @media (max-width: 800px) {
     .deck {
         gap: 10px;
         padding: 12px;
         overflow: visible;
-        border-top: 1px solid var(--tp-line);
+        border-top: 1px solid var(--border);
         border-left: 0;
     }
 }

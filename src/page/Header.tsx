@@ -10,6 +10,7 @@ import {
     useStore,
 } from '@traderspost/react'
 import { useChartStatus } from '@traderspost/react/chart'
+import { Badge } from '@traderspost/ui/badge'
 import { theme } from '../theme.ts'
 import { symbols } from '../traderspost/client.ts'
 import { signIn } from '../traderspost/sign-in.ts'
@@ -76,7 +77,7 @@ export function Header({ workspace }: { workspace: Workspace }) {
                     />
                 )}
                 {account.mode === 'live' && account.id !== undefined && (
-                    <span className={styles.real}>Real money</span>
+                    <Badge className={styles.real}>Real money</Badge>
                 )}
             </div>
         </TopBar>
