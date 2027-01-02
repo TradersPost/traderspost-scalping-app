@@ -20,16 +20,12 @@
     margin-left: 0;
 }
 .real {
-    padding: 3px 8px;
-    border-radius: 6px;
-    background: var(--tp-sell);
+    background: var(--sell);
     color: #fff;
-    font-size: 12px;
     font-weight: 700;
-    white-space: nowrap;
 }
 .connect {
-    color: var(--tp-accent);
+    color: var(--link);
 }
 @media (max-width: 800px) {
     .quote {

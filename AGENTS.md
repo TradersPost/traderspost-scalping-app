@@ -13,6 +13,7 @@ server of its own. It is made with the [TradersPost App Kit](https://github.com/
 | `@traderspost/accounts` | Accounts, positions, orders, profit, the symbol search and wording                                                  |
 | `@traderspost/chart`    | The chart, and the position and orders on it                                                                        |
 | `@traderspost/react`    | The components: sign-in page, top bar, chart, account menu, symbol search, position, one-tap buttons and `useStore` |
+| `@traderspost/ui`       | The general components, those of [shadcn/ui](https://ui.shadcn.com): badges, toggles and about fifty more           |
 | `@traderspost/sign-in`  | The sign-in to TradersPost, its tokens and their renewal                                                            |
 | `@traderspost/mock`     | The pretend API of `npm run demo` and the tests                                                                     |
 | `@traderspost/vite`     | The security policy, the license texts and the port of the build                                                    |
@@ -69,7 +70,9 @@ curl -X PUT http://127.0.0.1:8903/mock/scenario -d '{"name":"crash"}'
 ## How the code is written
 
 - A `.ts` file knows nothing of React. What changes over time is a `Store` (of `@traderspost/accounts`), and a `.tsx` file draws it with `useStore`.
-- The styles of a component are in the `.module.css` beside it. `src/styles.css` has the colors and the plain elements.
+- For a button, a field, a card or a badge take the component: one for trading from `@traderspost/react`, and else one from `@traderspost/ui`. Plain
+  elements have no look of their own.
+- The styles of a component are in the `.module.css` beside it, and only for what the components do not do. `src/styles.css` has the theme.
 - Types are strict. No `any`, no `!`: check, or throw with a message that says what is wrong.
 - Do not write rules for one broker: ask `Capabilities` what it takes, so that the app works with the next one too.
 - A button that does nothing says why in words on the page. A phone has no tooltip.
@@ -79,7 +82,7 @@ curl -X PUT http://127.0.0.1:8903/mock/scenario -d '{"name":"crash"}'
   partner.
 - What the app remembers goes through `readStored`, `writeStored` and `onStored` of `@traderspost/accounts`, never straight to `localStorage`: then one
   `setStorage` keeps all of it on a server. Look at what comes back before you use it, as it can be of an older version.
-- Colors are the variables of the App Kit (`--tp-text`, `--tp-raised`, `--tp-line` and so on), so that the light theme works too.
+- Colors are the variables of `@traderspost/ui` (`--foreground`, `--card`, `--border`, `--up` and so on), so that the light theme works too.
 - A change of behavior comes with a test. For anything that trades, a browser test counts what was sent.
 
 ## Where to look things up

@@ -24,7 +24,11 @@ const test = base.extend<{ noErrors: undefined }>({
 async function signIn(page: Page, { isLive = false } = {}): Promise<void> {
     await page.goto(CHART)
     if (isLive) {
-        await page.getByLabel('Also allow trading with real money').check()
+        await page
+            .getByRole('checkbox', {
+                name: 'Also allow trading with real money',
+            })
+            .check()
     }
     await page.getByRole('button', { name: 'Sign in to TradersPost' }).click()
     await page.getByRole('link', { name: 'Allow' }).click()
