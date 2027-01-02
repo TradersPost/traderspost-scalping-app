@@ -27,12 +27,34 @@
 .connect {
     color: var(--link);
 }
-@media (max-width: 800px) {
-    .quote {
-        margin-left: auto;
+/* One row: a long name of an account gives way, and not the way out. */
+@media (min-width: 961px) {
+    :global(.tp-bar):has(> .whose) {
+        flex-wrap: nowrap;
+
+        > :not(.whose) {
+            flex: none;
+        }
     }
+}
+/* Only the sign of the logo, as on a phone. */
+@media (max-width: 1300px) {
+    :global(.tp-bar) > :global(.tp-brand-words) {
+        display: none;
+    }
+    :global(.tp-bar) > :global(.tp-brand-icon) {
+        display: block;
+        height: 22px;
+    }
+}
+@media (max-width: 1100px) {
     .change {
         display: none;
+    }
+}
+@media (max-width: 960px) {
+    .quote {
+        margin-left: auto;
     }
     .timeframes {
         order: 1;
